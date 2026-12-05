@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cookieParser from "cookie-parser";
 import authRouter from "./auth";
+import incidenciasRouter from "./incidencias";
 import { requiereRol, requiereSesion } from "./acceso";
 
 const app = express();
@@ -15,6 +16,7 @@ app.get("/api/salud", (_req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/incidencias", incidenciasRouter);
 
 // Ruta de prueba: cualquier usuario con sesión
 app.get("/api/yo", requiereSesion, (_req, res) => {
