@@ -66,6 +66,15 @@ npm run dev
 
 El servidor queda en `http://localhost:3000`.
 
+### Asignar roles
+
+Para convertir a un usuario en técnico o admin (el usuario tiene que estar registrado):
+
+```
+cd backend
+npx tsx src/asignar-rol.ts correo@ejemplo.com tecnico
+```
+
 ### Frontend
 
 En otra terminal:
@@ -80,6 +89,6 @@ La web queda en `http://localhost:5173`.
 
 ## Limitaciones conocidas
 
-- Los usuarios nuevos siempre entran con el rol `usuario`. Los roles `tecnico` y `admin` se asignan por ahora directamente en la base de datos.
+- Los usuarios nuevos siempre entran con el rol `usuario`. Los roles `tecnico` y `admin` se asignan desde la terminal del servidor, no desde la web. Todavía no hay un panel de administración para hacerlo.
 - Todavía no hay tests automáticos.
 - No está desplegado en internet.
