@@ -80,5 +80,12 @@ router.post("/login", async (req, res) => {
 
   res.json({ mensaje: "Sesión iniciada" });
 });
-
+router.post("/logout", (_req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+  });
+  res.json({ mensaje: "Sesión cerrada" });
+});
 export default router;
