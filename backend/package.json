@@ -4,7 +4,10 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "rol": "tsx src/asignar-rol.ts"
+    "rol": "tsx src/asignar-rol.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  
   },
   "keywords": [],
   "author": "",

@@ -1,4 +1,5 @@
 import "dotenv/config";
+import path from "node:path";
 import express from "express";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
@@ -8,7 +9,13 @@ import incidenciasRouter from "./incidencias";
 import { requiereRol, requiereSesion } from "./acceso";
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
+const produccion = process.env.NODE_ENV === "production";
+
+// Detrás del proxy del hosting, hace falta para ver la IP real de cada visitante
+if (produccion) {
+  app.set("trust proxy", 1);
+}
 
 app.use(helmet());
 app.use(express.json({ limit: "10kb" }));
@@ -38,6 +45,19 @@ app.get("/api/yo", requiereSesion, (_req, res) => {
 // Ruta de prueba: solo admin
 app.get("/api/admin/prueba", requiereSesion, requiereRol("admin"), (_req, res) => {
   res.json({ mensaje: "Bienvenido, admin" });
+});
+
+// La web compilada (carpeta frontend/dist)
+const carpetaWeb = path.join(__dirname, "../../frontend/dist");
+app.use(express.static(carpetaWeb));
+
+// Cualquier otra petición GET que no sea de la API devuelve la web
+app.use((req, res, next) => {
+  if (req.method !== "GET" || req.path.startsWith("/api")) {
+    next();
+    return;
+  }
+  res.sendFile(path.join(carpetaWeb, "index.html"));
 });
 
 app.listen(PORT, () => {
