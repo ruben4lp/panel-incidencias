@@ -4,6 +4,25 @@ Aplicación web full stack para gestionar incidencias técnicas, con control de 
 
 Un usuario registra una incidencia (por ejemplo, "El router de la oficina no da internet") y el personal técnico la gestiona hasta cerrarla.
 
+## Demo en vivo
+
+**https://panel-incidencias.onrender.com/**
+
+Puedes probarla con estas cuentas de demostración, todas con la contraseña `DemoClave2026!`:
+
+| Cuenta             | Rol     | Qué puede hacer                                                   |
+| ------------------ | ------- | ----------------------------------------------------------------- |
+| `usuario@demo.com` | usuario | Crear incidencias y ver solo las suyas                            |
+| `tecnico@demo.com` | tecnico | Ver todas las incidencias y cambiar su estado                     |
+| `admin@demo.com`   | admin   | Lo mismo que el técnico, más acceso a las rutas de administración |
+
+Dos avisos sobre la demo:
+
+- Está en un hosting gratuito. Si lleva un rato sin visitas, la primera carga puede tardar cerca de un minuto en despertar.
+- La base de datos se reinicia cuando el servicio se duerme o se redespliega, y vuelve a cargar los datos de ejemplo. Lo que crees en la demo no se conserva.
+
+Las cuentas de demostración tienen una contraseña pública a propósito, para que cualquiera pueda probar los tres roles. En una aplicación real no se haría así.
+
 ## Funcionalidades
 
 - Registro e inicio de sesión
@@ -91,4 +110,5 @@ La web queda en `http://localhost:5173`.
 
 - Los usuarios nuevos siempre entran con el rol `usuario`. Los roles `tecnico` y `admin` se asignan desde la terminal del servidor, no desde la web. Todavía no hay un panel de administración para hacerlo.
 - Todavía no hay tests automáticos.
-- No está desplegado en internet.
+- La demo vive en un hosting gratuito, donde la base de datos (SQLite) se reinicia cuando el servicio se duerme o se redespliega. Para conservar datos haría falta una base de datos externa, como PostgreSQL.
+- Las cuentas de demostración tienen una contraseña pública, solo apta para una demo.
