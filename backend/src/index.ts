@@ -6,6 +6,7 @@ import rateLimit from "express-rate-limit";
 import cookieParser from "cookie-parser";
 import authRouter from "./auth";
 import incidenciasRouter from "./incidencias";
+import { cargarDatosDemo } from "./datos-demo";
 import { requiereRol, requiereSesion } from "./acceso";
 
 const app = express();
@@ -60,6 +61,15 @@ app.use((req, res, next) => {
   res.sendFile(path.join(carpetaWeb, "index.html"));
 });
 
-app.listen(PORT, () => {
-  console.log(`Servidor escuchando en http://localhost:${PORT}`);
-});
+async function iniciar() {
+  // Solo en el hosting de demostración, donde la base de datos empieza vacía
+  if (process.env.CARGAR_DEMO === "true") {
+    await cargarDatosDemo();
+  }
+
+  app.listen(PORT, () => {
+    console.log(`Servidor escuchando en http://localhost:${PORT}`);
+  });
+}
+
+iniciar();
